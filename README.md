@@ -16,3 +16,4 @@ This project automates the workflow of downloading TikTok videos, extracting Ama
 2. **Setup**: Run `python setup.py` to see required dependencies.
 3. **Configure**: Copy `.env.template` to `.env` and add your credentials.
 4. **Dry Run**: Run `python dry_run.py` (coming next) to test with one product.
+# pinterest-affiliate-bot
