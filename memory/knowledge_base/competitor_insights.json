@@ -1,0 +1,34 @@
+{
+  "top_creators": [
+    {
+      "name": "Kaelimae / Home Aesthetic",
+      "hook_patterns": [
+        "POV: You just found the...",
+        "Restock with me",
+        "Amazon Home Must-Haves"
+      ],
+      "visual_style": "Minimalist, High Brightness, ASMR-style cuts",
+      "cta_style": "Link in bio for all finds"
+    },
+    {
+      "name": "Hustle with George",
+      "hook_patterns": [
+        "Top 3 Amazon Finds",
+        "This product is a game changer",
+        "Stop doing X, try this instead"
+      ],
+      "visual_style": "Educational, Problem-Solution, Text-heavy overlays",
+      "cta_style": "Direct value-add in caption"
+    }
+  ],
+  "global_patterns": {
+    "high_click_keywords": [
+      "Game Changer",
+      "Aesthetic",
+      "Viral",
+      "Must-Have",
+      "Amazon Find"
+    ],
+    "color_palette_suggestion": "Warm, High-Contrast, Professional lighting"
+  }
+}

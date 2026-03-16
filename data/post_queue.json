@@ -1,0 +1,20 @@
+[
+  {
+    "tiktok_url": "https://www.tiktok.com/@dadsocial/video/7566656589340478750",
+    "amazon_url": "https://www.amazon.com/Ninja-Performance-Technology-Party-Size-FS605/dp/B0FL9L2CKD/",
+    "scheduled_at": "2026-03-08 20:46:06",
+    "status": "completed"
+  },
+  {
+    "tiktok_url": "https://www.tiktok.com/simulated_find",
+    "amazon_url": "https://www.amazon.com/dp/B0DEBUG1",
+    "scheduled_at": "2026-03-08 21:02:03",
+    "status": "pending"
+  },
+  {
+    "tiktok_url": "https://www.tiktok.com/simulated_find",
+    "amazon_url": "https://www.amazon.com/dp/B0DEBUG1",
+    "scheduled_at": "2026-03-08 21:04:13",
+    "status": "pending"
+  }
+]

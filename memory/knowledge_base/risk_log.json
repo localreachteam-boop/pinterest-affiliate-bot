@@ -1,0 +1,9 @@
+{
+  "active_risk": {
+    "Pinterest": {
+      "level": 1,
+      "cooldown_expiry": "2026-03-12T19:31:13.531299",
+      "last_signal": "Page Load Timeout / Friction"
+    }
+  }
+}

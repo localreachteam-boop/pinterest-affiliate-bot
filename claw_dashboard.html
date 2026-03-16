@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALULA CLAW | Mission OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --sidebar: #010409;
+            --card: #161b22;
+            --accent: #d4af37;
+            --gold-soft: rgba(212, 175, 55, 0.1);
+            --text-main: #c9d1d9;
+            --text-dim: #8b949e;
+            --success: #2ea043;
+            --warning: #d29922;
+            --danger: #f85149;
+            --border: #30363d;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 320px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .status-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* --- MAIN AREA --- */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 64px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+        }
+
+        .stage-badge {
+            background: var(--gold-soft);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- LOG TERMINAL --- */
+        #terminal {
+            flex: 1;
+            background: #000;
+            margin: 20px 40px;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .log-line {
+            padding: 4px 0;
+            border-bottom: 1px solid #111;
+            display: flex;
+            gap: 15px;
+        }
+
+        .log-ts { color: var(--text-dim); width: 60px; flex-shrink: 0; }
+        .log-ev { color: var(--accent); font-weight: 600; width: 140px; flex-shrink: 0; }
+        .log-msg { color: #fff; }
+
+        /* --- CHAT INPUT --- */
+        .chat-area {
+            padding: 20px 40px 40px;
+        }
+
+        .chat-input-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            flex: 1;
+            padding: 10px 0;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        input:focus { outline: none; }
+
+        button {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.8; }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div class="brand-name">ALULA CLAW</div>
+        </div>
+
+        <div class="status-card">
+            <div class="label">Current Revenue</div>
+            <div class="value" id="revenue">$0.00</div>
+        </div>
+
+        <div class="status-card">
+            <div class="label">Real-time Clicks</div>
+            <div class="value" id="clicks">0</div>
+        </div>
+
+        <div class="status-card">
+            <div class="label">System Health</div>
+            <div class="value" style="color: var(--success);"><span class="pulse"></span>Optimal</div>
+        </div>
+
+        <div style="flex: 1;"></div>
+
+        <div class="status-card" style="border-style: dashed; opacity: 0.7;">
+            <div class="label">Current Blocker</div>
+            <div id="blocker" style="font-size: 0.8rem; line-height: 1.4;">Waiting for pulse...</div>
+        </div>
+    </div>
+
+    <div class="main">
+        <header>
+            <div id="mission-name">Autonomous Affiliate Mission</div>
+            <div class="stage-badge" id="stage">Stage 4: Discovery</div>
+        </header>
+
+        <div id="terminal">
+            <div class="log-line">
+                <span class="log-ts">--:--</span>
+                <span class="log-ev">SYSTEM</span>
+                <span class="log-msg">Initializing Alula Claw Link...</span>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Type a command or ask Gemini to adjust mission...">
+                <button onclick="sendChat()">SEND</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lastLogCount = 0;
+
+        async function updateState() {
+            try {
+                const res = await fetch('/api/state');
+                const data = await res.json();
+                
+                // Update Sidebar
+                document.getElementById('revenue').innerText = data.system.revenue || '$0.00';
+                document.getElementById('clicks').innerText = data.system.clicks || '0';
+                document.getElementById('blocker').innerText = data.system.blocker || 'System healthy.';
+                document.getElementById('stage').innerText = data.system.stage || 'Initializing';
+
+                // Update Terminal
+                const term = document.getElementById('terminal');
+                if (data.logs.length !== lastLogCount) {
+                    term.innerHTML = '';
+                    data.logs.forEach(l => {
+                        const line = document.createElement('div');
+                        line.className = 'log-line';
+                        const ts = l.timestamp.split('T')[1].substr(0, 5);
+                        line.innerHTML = `
+                            <span class="log-ts">${ts}</span>
+                            <span class="log-ev">${l.event.toUpperCase()}</span>
+                            <span class="log-msg">${JSON.stringify(l.data)}</span>
+                        `;
+                        term.appendChild(line);
+                    });
+                    lastLogCount = data.logs.length;
+                    // Auto-scroll to top (since its reversed) if we were at top? 
+                    // Actually let's just show top 50 in reverse chronological order
+                }
+            } catch (e) {
+                console.error("State update failed", e);
+            }
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value;
+            if (!msg) return;
+
+            input.value = '';
+            
+            // Show optimistic command in log
+            const term = document.getElementById('terminal');
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.innerHTML = `
+                <span class="log-ts">NOW</span>
+                <span class="log-ev" style="color:#fff">USER</span>
+                <span class="log-msg"># ${msg}</span>
+            `;
+            term.prepend(line);
+
+            await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: msg })
+            });
+        }
+
+        setInterval(updateState, 3000);
+        updateState();
+    </script>
+</body>
+</html>

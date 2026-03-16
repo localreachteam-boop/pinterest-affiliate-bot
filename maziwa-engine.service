@@ -1,0 +1,18 @@
+[Unit]
+Description=Maziwa Engine - Autonomous Affiliate Bot
+After=network.target
+
+[Service]
+Type=simple
+User=test002
+WorkingDirectory=/home/test002/.gemini/antigravity/scratch/pinterest-affiliate-bot
+Environment=PYTHONPATH=/home/test002/.gemini/antigravity/scratch/pinterest-affiliate-bot
+Environment=GLOW_UP_LIVE=True
+Environment=HEADLESS_BROWSER=True
+Environment=NOTIFICATION_IMPORTANT_ONLY=True
+ExecStart=/usr/bin/python3 src/agent_manager.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

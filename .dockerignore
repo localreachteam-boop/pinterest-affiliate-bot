@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Docker artifacts
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Git
+.git
+.gitignore
+
+# Large downloads & local testing artifacts
+*.deb
+chromedriver-linux64/
+chromedriver-linux64.zip*
+test_img.jpg
+login_debug.png
+
+# Persistent data (mapped via volumes, no need to bake into image)
+sessions/
+data/
+memory/
+metrics/
+downloads/
+dashboard.html

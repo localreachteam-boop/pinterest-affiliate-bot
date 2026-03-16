@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Ninja Slushi Max XXL Professional-Grade Frozen Drink Maker",
+    "rating": 4.8,
+    "reviews": 3200,
+    "price": 39.99,
+    "affiliate_link": "https://www.amazon.com/dp/B0FL9L2CKD",
+    "image_url": "https://m.media-amazon.com/images/I/81jws2FABxL._AC_SL1500_.jpg",
+    "features": [
+      "RapidChill technology",
+      "XXL Capacity",
+      "5 Preset Programs",
+      "Easy to clean"
+    ],
+    "visual_demonstration": "Shows the machine turning juice into smooth slush in seconds. High aesthetic appeal.",
+    "visually_demonstrable": true
+  },
+  {
+    "name": "Portable Neck Fan - Hands-Free Bladeless Fan",
+    "rating": 4.6,
+    "reviews": 12500,
+    "price": 29.99,
+    "affiliate_link": "https://www.amazon.com/dp/B0F2J57BC9",
+    "image_url": "https://m.media-amazon.com/images/I/61IXyUj4F7L._AC_SL1500_.jpg",
+    "features": [
+      "360 degree air",
+      "Bladeless safety",
+      "3 speeds",
+      "USB Rechargeable"
+    ],
+    "visual_demonstration": "Shows person wearing the fan while cooking or jogging. Cooling effect visualization.",
+    "visually_demonstrable": true
+  },
+  {
+    "name": "Self-Stirring Coffee Mug - Automatic Magnetic Cup",
+    "rating": 4.5,
+    "reviews": 8900,
+    "price": 19.99,
+    "affiliate_link": "https://www.amazon.com/dp/B09V7L57QX",
+    "image_url": "https://m.media-amazon.com/images/I/618SfveVvOL._AC_SL1500_.jpg",
+    "features": [
+      "Magnetic stirrer",
+      "Stainless steel",
+      "Easy wash",
+      "Lid included"
+    ],
+    "visual_demonstration": "Slow motion vortex stirring coffee and cream. Very satisfying visual.",
+    "visually_demonstrable": true
+  },
+  {
+    "name": "Sunset Lamp Projector - Romantic Visual Experience",
+    "rating": 4.4,
+    "reviews": 15000,
+    "price": 15.99,
+    "affiliate_link": "https://www.amazon.com/dp/B0CJ4WT99G",
+    "image_url": "https://m.media-amazon.com/images/I/719W5+x2roL._AC_SL1500_.jpg",
+    "features": [
+      "180 degree rotation",
+      "HD Crystal Lens",
+      "Remote control",
+      "USB power"
+    ],
+    "visual_demonstration": "Room transformation from dark to sunset glow. Aesthetic bedroom vibes.",
+    "visually_demonstrable": true
+  },
+  {
+    "name": "Electric Grap Wine Opener - Automatic Corkscrew",
+    "rating": 4.7,
+    "reviews": 22000,
+    "price": 24.99,
+    "affiliate_link": "https://www.amazon.com/dp/B01261VEOG",
+    "image_url": "https://m.media-amazon.com/images/I/619SlTg+B9L._AC_SL1500_.jpg",
+    "features": [
+      "One button operation",
+      "Foil cutter",
+      "Cordless",
+      "Quick open"
+    ],
+    "visual_demonstration": "Effortless removal of cork with blue LED glow. Premium kitchen gadget look.",
+    "visually_demonstrable": true
+  }
+]

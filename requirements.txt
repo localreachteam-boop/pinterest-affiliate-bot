@@ -1,0 +1,7 @@
+playwright==1.58.0
+requests
+beautifulsoup4
+google-generativeai
+python-dotenv
+pytest
+pytrends
