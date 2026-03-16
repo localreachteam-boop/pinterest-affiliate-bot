@@ -17,20 +17,21 @@ from src.skills.account_orchestrator import AccountOrchestrator
 from src.ai_generator import AIGenerator
 from src.skills.commenting_agent import CommentingAgent
 
+from src.config import Config
+
 class AgentManagerCore:
     """
     AGENT_MANAGER_CORE: Mission supervisor and recheck controller.
-    Supervises:
-    1. mission_orchestrator
-    2. opportunity_hunter
-    3. execution_agent
-    4. verification_healing_agent
-    5. growth_memory_agent
     """
     def __init__(self):
+        # Validate configuration on startup
+        if not Config.validate():
+            print("🛑 WARNING: System starting with incomplete configuration.")
+            
         self.stage = "Stage 1: Setup"
         self.active_niche = None
         self.blocker = None
+        self.config = Config
         
         from src.skills.revenue_tracker import RevenueTracker
         from src.dashboard_generator import DashboardGenerator
@@ -62,6 +63,7 @@ class AgentManagerCore:
         }
         self.humanizer = Humanizer()
         self.humanizer_guard = HumanizerGuard()
+        
         from src.pinterest_bot import PinterestBot
         self.identity_agent = {
             "orchestrator": AccountOrchestrator(AIGenerator()),
@@ -76,6 +78,7 @@ class AgentManagerCore:
         self.dashboard = DashboardGenerator()
         self.commenter = CommentingAgent()
         self.monitor = SystemMonitor()
+
         
         self.last_deep_analytics = datetime.now() - timedelta(hours=1, minutes=45) # Trigger soon after start
         self.report_history = []
